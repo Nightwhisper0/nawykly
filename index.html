@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..900;1,400..900&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261103-brand3">
+  <link rel="stylesheet" href="styles.css?v=20261213-audit1">
   <script type="importmap">
     {
       "imports": {
@@ -24,20 +24,23 @@
 
 <body>
   <div id="app" v-cloak>
+    <a class="skip-link" href="#main-content">Przejdź do treści</a>
 
     <!-- ============ HEADER ============ -->
     <header class="site-header">
       <div class="header-inner">
         <button class="brand" type="button" @click="currentView = 'today'" aria-label="Nawykly - strona główna">
           <span class="brand-mark-wrap">
-            <img class="brand-mark" src="assets/brand-flower.svg?v=20261103-brand3" alt="" aria-hidden="true" width="44" height="44">
+            <img class="brand-mark" src="assets/brand-flower.svg?v=20261213-audit1" alt="" aria-hidden="true" width="44" height="44">
           </span>
           <span class="brand-word">nawykly<span class="brand-dot">.</span></span>
         </button>
 
         <nav class="main-nav" aria-label="Nawigacja główna">
           <button v-for="view in views" :key="view.id" type="button" class="nav-pill"
-            :class="{ active: currentView === view.id }" @click="currentView = view.id">{{ view.label }}</button>
+            :class="{ active: currentView === view.id }"
+            :aria-current="currentView === view.id ? 'page' : null"
+            @click="currentView = view.id">{{ view.label }}</button>
         </nav>
 
         <div class="header-actions">
@@ -66,7 +69,7 @@
     </header>
 
     <!-- ============ MAIN ============ -->
-    <main class="main">
+    <main class="main" id="main-content" tabindex="-1">
 
       <div v-if="notificationsSupported && !notificationsEnabled" class="notify-banner">
         <div class="notify-banner-icon" aria-hidden="true">
@@ -84,7 +87,7 @@
       </div>
 
       <!-- ============ WIDOK: DZISIAJ ============ -->
-      <section v-show="currentView === 'today'" class="view fade-in">
+      <section v-show="currentView === 'today'" class="view">
         <div class="view-head">
           <span class="tag">01 - Dzisiaj</span>
           <span class="view-date">{{ shortDate }}</span>
@@ -107,22 +110,22 @@
           </div>
 
           <div class="hero-stage-wrap">
-            <div class="bonsai-stage" id="bonsai-stage" tabindex="0" role="region"
+            <div class="bonsai-stage" id="bonsai-stage" tabindex="0" role="region" aria-busy="true"
               aria-label="Interaktywny model bonsai 3D. Przeciągnij, aby obrócić. Użyj kółka myszy lub gestu szczypania, aby przybliżyć. Strzałki obracają model, a spacja zatrzymuje lub wznawia obrót.">
               <div class="bonsai-canvas-host" id="bonsai-canvas-host" aria-hidden="true"></div>
-              <img class="bonsai-watermark" src="assets/brand-flower.svg?v=20261103-brand3" alt="" aria-hidden="true">
+              <img class="bonsai-watermark" src="assets/brand-flower.svg?v=20261213-audit1" alt="" aria-hidden="true">
               <span class="bonsai-stage-tag">Bonsai · 3D</span>
 
-              <div class="bonsai-loading" id="bonsai-loading" aria-live="polite">
-                <img class="bonsai-loading-mark" src="assets/brand-flower.svg?v=20261103-brand3" alt="" aria-hidden="true">
+              <div class="bonsai-loading" id="bonsai-loading">
+                <img class="bonsai-loading-mark" src="assets/brand-flower.svg?v=20261213-audit1" alt="" aria-hidden="true">
                 <span class="bonsai-loading-text" id="bonsai-progress">Układamy bonsai…</span>
-                <div class="bonsai-progress-track" aria-hidden="true">
+                <div class="bonsai-progress-track" role="progressbar" aria-label="Postęp ładowania modelu bonsai" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                   <span id="bonsai-progress-bar"></span>
                 </div>
               </div>
 
-              <div class="bonsai-fallback" id="bonsai-fallback" hidden>
-                <img src="assets/brand-flower.svg?v=20261103-brand3" alt="" aria-hidden="true">
+              <div class="bonsai-fallback" id="bonsai-fallback" hidden role="alert">
+                <img src="assets/brand-flower.svg?v=20261213-audit1" alt="" aria-hidden="true">
                 <strong>Bonsai odpoczywa.</strong>
                 <p>Model 3D potrzebuje WebGL. Możesz dalej korzystać z aplikacji.</p>
                 <button type="button" class="bonsai-retry" onclick="window.location.reload()">Spróbuj ponownie</button>
@@ -181,7 +184,11 @@
         </div>
 
         <div v-if="isTodayComplete" class="all-done-banner" role="status" aria-live="polite">
-          <span class="done-check" aria-hidden="true">✓</span>
+          <span class="done-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
           <div class="all-done-copy">
             <strong>Gratulacje, każdego dnia o krok bliżej</strong>
             <span>Wszystko na dziś odhaczone. Zostaw sobie chwilę na docenienie tego.</span>
@@ -196,7 +203,7 @@
       </section>
 
       <!-- ============ WIDOK: NAWYKI ============ -->
-      <section v-if="currentView === 'habits'" class="view fade-in">
+      <section v-if="currentView === 'habits'" class="view">
         <div class="view-head">
           <span class="tag">02 - Nawyki</span>
           <button class="btn btn-primary" type="button" @click="openNewHabit()">Dodaj nawyk</button>
@@ -253,7 +260,7 @@
       </section>
 
       <!-- ============ WIDOK: POSTĘPY ============ -->
-      <section v-if="currentView === 'progress'" class="view fade-in">
+      <section v-if="currentView === 'progress'" class="view">
         <div class="view-head">
           <span class="tag">03 - Postępy</span>
           <span class="view-date">Ostatnie 10 tygodni</span>
@@ -330,7 +337,7 @@
       </section>
 
       <!-- ============ WIDOK: ZNAJOMI ============ -->
-      <section v-if="currentView === 'friends'" class="view fade-in">
+      <section v-if="currentView === 'friends'" class="view">
         <div class="view-head">
           <span class="tag">04 - Znajomi</span>
           <span class="view-date">{{ friends.length }} osób w kręgu</span>
@@ -455,7 +462,7 @@
         <span style="background:#211D17"></span>
       </div>
       <div class="footer-inner">
-        <span class="footer-brand"><img src="assets/brand-flower.svg?v=20261103-brand3" alt="" aria-hidden="true">nawykly.</span>
+        <span class="footer-brand"><img src="assets/brand-flower.svg?v=20261213-audit1" alt="" aria-hidden="true">nawykly.</span>
         <span class="footer-note">Projekt prototypowy · dane zostają na Twoim urządzeniu</span>
         <span class="footer-note">© 2026</span>
       </div>
@@ -468,12 +475,13 @@
     </div>
 
     <!-- ============ MODAL: DODAJ / EDYTUJ NAWYK ============ -->
-    <div v-if="showModal" class="modal-overlay" @click.self="closeModal">
+    <div v-if="showModal" class="modal-overlay" @click.self="closeModal"
+      role="dialog" aria-modal="true" aria-labelledby="habit-modal-title" aria-describedby="habit-modal-desc">
       <div class="modal">
         <div class="modal-head">
           <span class="tag">{{ editingId ? 'Edycja' : 'Nowy rytm' }}</span>
-          <h3>{{ editingId ? 'Dopasuj nawyk.' : 'Zacznij od małej rzeczy.' }}</h3>
-          <p class="modal-lede">Nadaj nazwę, wybierz kolor i dni. Resztę zrobisz po swojemu.</p>
+          <h3 id="habit-modal-title">{{ editingId ? 'Dopasuj nawyk.' : 'Zacznij od małej rzeczy.' }}</h3>
+          <p id="habit-modal-desc" class="modal-lede">Nadaj nazwę, wybierz kolor i dni. Resztę zrobisz po swojemu.</p>
         </div>
 
         <div class="form-group">
@@ -487,7 +495,8 @@
             <label>Kolor</label>
             <div class="color-swatches">
               <button v-for="c in colors" :key="c" type="button" class="swatch" :class="{ active: form.color === c }"
-                :style="{ background: c }" :aria-label="'Wybierz kolor ' + c" @click="form.color = c"></button>
+                :style="{ background: c }" :aria-label="'Wybierz kolor ' + c"
+                :aria-pressed="form.color === c ? 'true' : 'false'" @click="form.color = c"></button>
             </div>
           </div>
           <div class="form-group">
@@ -500,7 +509,10 @@
           <label>Kiedy?</label>
           <div class="day-chips">
             <button v-for="d in DAY_ORDER" :key="d" type="button" class="day-chip"
-              :class="{ active: form.days.includes(d) }" @click="toggleDay(d)">{{ DAY_SHORT[d] }}</button>
+              :class="{ active: form.days.includes(d) }"
+              :aria-label="DAY_FULL[d]"
+              :aria-pressed="form.days.includes(d) ? 'true' : 'false'"
+              @click="toggleDay(d)">{{ DAY_SHORT[d] }}</button>
           </div>
           <p class="form-hint">Bez wyboru oznacza codziennie. Możesz to zmienić w każdej chwili.</p>
         </div>
@@ -515,12 +527,13 @@
     </div>
 
     <!-- ============ MODAL: KONTO ============ -->
-    <div v-if="showAuthModal" class="modal-overlay" @click.self="closeAuth">
+    <div v-if="showAuthModal" class="modal-overlay" @click.self="closeAuth"
+      role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" aria-describedby="auth-modal-desc">
       <div class="modal auth-modal">
         <div class="modal-head">
           <span class="tag">Twoje konto</span>
-          <h3>{{ user ? 'Cześć, ' + user.name + '.' : (authMode === 'login' ? 'Wróć do swojego rytmu.' : 'Zacznij od jednego kroku.') }}</h3>
-          <p class="modal-lede">{{ user ? 'Twoje dane i postępy zostają na tym urządzeniu.' : 'Konto pomaga dopasować widok znajomych. Bez chmury i bez zobowiązań.' }}</p>
+          <h3 id="auth-modal-title">{{ user ? 'Cześć, ' + user.name + '.' : (authMode === 'login' ? 'Wróć do swojego rytmu.' : 'Zacznij od jednego kroku.') }}</h3>
+          <p id="auth-modal-desc" class="modal-lede">{{ user ? 'Twoje dane i postępy zostają na tym urządzeniu.' : 'Konto pomaga dopasować widok znajomych. Bez chmury i bez zobowiązań.' }}</p>
         </div>
 
         <template v-if="user">
@@ -539,10 +552,12 @@
         </template>
 
         <template v-else>
-          <div class="auth-switch" role="tablist" aria-label="Logowanie lub nowe konto">
+          <div class="auth-switch" role="group" aria-label="Logowanie lub nowe konto">
             <button type="button" :class="{ active: authMode === 'login' }"
+              :aria-pressed="authMode === 'login' ? 'true' : 'false'"
               @click="authMode = 'login'; authError = ''">Zaloguj się</button>
             <button type="button" :class="{ active: authMode === 'register' }"
+              :aria-pressed="authMode === 'register' ? 'true' : 'false'"
               @click="authMode = 'register'; authError = ''">Nowe konto</button>
           </div>
 
@@ -573,7 +588,7 @@
     </div>
 
     <!-- ============ TOASTY / PRZYPOMNIENIA ============ -->
-    <div class="toasts">
+    <div class="toasts" role="status" aria-label="Przypomnienia" aria-live="polite" aria-atomic="false">
       <div v-for="t in toasts" :key="t.id" class="toast fade-in">
         <div class="toast-glyph" :style="{ background: t.habit.color, color: textOn(t.habit.color) }">{{
           initialOf(t.habit.name) }}</div>
@@ -583,23 +598,29 @@
         </div>
         <button class="toast-done" type="button" title="Oznacz jako zrobione"
           @click="completeFromToast(t)">Gotowe</button>
-        <button class="toast-close" type="button" title="Zamknij" @click="dismissToast(t.id)">×</button>
+        <button class="toast-close" type="button" title="Zamknij" aria-label="Zamknij przypomnienie"
+          @click="dismissToast(t.id)">×</button>
       </div>
     </div>
 
     <!-- ============ MOBILE BOTTOM NAV ============ -->
     <nav class="bottom-nav" aria-label="Nawigacja mobilna">
       <button v-for="view in views" :key="view.id" type="button" class="nav-pill"
-        :class="{ active: currentView === view.id }" @click="currentView = view.id">
+        :class="{ active: currentView === view.id }"
+        :aria-current="currentView === view.id ? 'page' : null"
+        @click="currentView = view.id">
         <span class="nav-num">{{ view.num }}</span>
         <span>{{ view.label }}</span>
       </button>
     </nav>
   </div>
 
-  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
-  <script src="app.js?v=20261103-brand3"></script>
-  <script type="module" src="bonsai.js?v=20261103-brand3"></script>
+  <script
+    src="https://unpkg.com/vue@3.5.47/dist/vue.global.prod.js"
+    integrity="sha384-W2ojk88ZUPvbiuvpgICaVwPJaPCQ75znd7mMIK7bXKpHI77z7qd+ExTAvIcuXJug"
+    crossorigin="anonymous"></script>
+  <script src="app.js?v=20261213-audit1"></script>
+  <script type="module" src="bonsai.js?v=20261213-audit1"></script>
   <script>
     window.setTimeout(function () {
       var stage = document.getElementById('bonsai-stage');

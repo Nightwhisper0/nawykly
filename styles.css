@@ -6,7 +6,7 @@
 
 @font-face {
   font-family: 'Hubot Sans';
-  src: url('https://cdn.jsdelivr.net/gh/github/hubot-sans@main/fonts/webfonts/HubotSans-Regular.woff2') format('woff2');
+  src: url('https://cdn.jsdelivr.net/gh/github/hubot-sans@v1.0.1/fonts/webfonts/HubotSans-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -14,7 +14,7 @@
 
 @font-face {
   font-family: 'Hubot Sans';
-  src: url('https://cdn.jsdelivr.net/gh/github/hubot-sans@main/fonts/webfonts/HubotSans-Medium.woff2') format('woff2');
+  src: url('https://cdn.jsdelivr.net/gh/github/hubot-sans@v1.0.1/fonts/webfonts/HubotSans-Medium.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -22,7 +22,7 @@
 
 @font-face {
   font-family: 'Hubot Sans';
-  src: url('https://cdn.jsdelivr.net/gh/github/hubot-sans@main/fonts/webfonts/HubotSans-SemiBold.woff2') format('woff2');
+  src: url('https://cdn.jsdelivr.net/gh/github/hubot-sans@v1.0.1/fonts/webfonts/HubotSans-SemiBold.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -30,7 +30,7 @@
 
 @font-face {
   font-family: 'Hubot Sans';
-  src: url('https://cdn.jsdelivr.net/gh/github/hubot-sans@main/fonts/webfonts/HubotSans-Bold.woff2') format('woff2');
+  src: url('https://cdn.jsdelivr.net/gh/github/hubot-sans@v1.0.1/fonts/webfonts/HubotSans-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -43,7 +43,7 @@
   --paper: #F8F2E5;
   --ink: #211D17;
   --ink-2: #3B3428;
-  --muted: #736A58;
+  --muted: #5F5849;
   --line: #D2C4AA;
   --terra: #AD5228;
   --terra-deep: #8E3F1D;
@@ -63,6 +63,9 @@
   --radius-lg: 26px;
   --radius: 19px;
   --radius-sm: 11px;
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
   --font-display: 'Archivo', 'Hubot Sans', 'Segoe UI', sans-serif;
   --font-body: 'Hubot Sans', 'Inter', 'Segoe UI', sans-serif;
 }
@@ -75,6 +78,32 @@
 
 [v-cloak] {
   display: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 12px 16px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+#main-content:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 4px;
 }
 
 html {
@@ -117,8 +146,7 @@ input {
   position: sticky;
   top: 0;
   z-index: 60;
-  background: rgba(233, 223, 201, 0.92);
-  backdrop-filter: blur(14px);
+  background: var(--bg);
   border-bottom: 1px solid var(--ink);
 }
 
@@ -160,7 +188,7 @@ input {
   top: 2px;
   object-fit: contain;
   object-position: center;
-  transition: transform 0.25s ease;
+  transition: transform var(--duration-base) var(--ease-out);
 }
 
 .brand:hover .brand-mark {
@@ -351,7 +379,7 @@ input {
 }
 
 .fade-in {
-  animation: fadeUp 0.35s ease;
+  animation: fadeUp var(--duration-base) var(--ease-out);
 }
 
 @keyframes fadeUp {
@@ -653,7 +681,7 @@ input {
   gap: 12px;
   background: rgba(233, 223, 201, 0.76);
   backdrop-filter: blur(4px);
-  transition: opacity 0.4s ease;
+  transition: opacity var(--duration-base) var(--ease-out);
 }
 
 .bonsai-loading.is-done {
@@ -1196,6 +1224,11 @@ input {
   font-weight: 700;
 }
 
+.done-check svg {
+  width: 17px;
+  height: 17px;
+}
+
 /* ============ PRZYCIEMNIENIE + KONFETTI ============ */
 
 .celebration-dim {
@@ -1403,7 +1436,7 @@ input {
 
 .stat-blue .stat-label,
 .stat-blue .stat-foot {
-  color: #E8D9CF;
+  color: var(--paper);
 }
 
 .stat-blue strong {
@@ -1413,16 +1446,16 @@ input {
 .stat-orange {
   background: var(--sage);
   border-color: var(--sage-deep);
-  color: var(--paper);
+  color: var(--ink);
 }
 
 .stat-orange .stat-label,
 .stat-orange .stat-foot {
-  color: rgba(248, 242, 229, 0.76);
+  color: var(--ink);
 }
 
 .stat-orange strong {
-  color: var(--paper);
+  color: var(--ink);
 }
 
 .stat-lavender {
@@ -1581,7 +1614,6 @@ input {
   place-items: center;
   padding: 20px;
   background: rgba(33, 29, 23, 0.58);
-  backdrop-filter: blur(6px);
 }
 
 .modal {
@@ -1646,16 +1678,21 @@ input {
   color: var(--ink);
   font-size: 14px;
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
 }
 
 .form-group input::placeholder {
-  color: #9B9A90;
+  color: #6B6458;
 }
 
 .form-group input:focus {
   border-color: var(--blue);
   box-shadow: 0 0 0 3px rgba(173, 82, 40, 0.18);
+}
+
+.form-group input:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
 }
 
 .form-row {
@@ -1759,7 +1796,7 @@ input {
   height: 30px;
   border-radius: 50%;
   border: 1px solid rgba(16, 16, 16, 0.18);
-  transition: transform 0.12s ease, outline-color 0.12s ease;
+  transition: transform var(--duration-fast) var(--ease-out), outline-color var(--duration-fast) var(--ease-out);
 }
 
 .swatch:hover {
@@ -2057,7 +2094,7 @@ input {
   color: var(--surface);
   border: 1px solid #5B5545;
   box-shadow: 0 20px 50px rgba(16, 16, 16, 0.35);
-  animation: slideIn 0.3s ease;
+  animation: slideIn var(--duration-base) var(--ease-out);
 }
 
 @keyframes slideIn {
@@ -2229,8 +2266,7 @@ input {
     display: flex;
     gap: 6px;
     padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-    background: rgba(233, 223, 201, 0.96);
-    backdrop-filter: blur(14px);
+    background: var(--bg);
     border-top: 1px solid var(--ink);
   }
 

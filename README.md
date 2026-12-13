@@ -1,6 +1,6 @@
 # Nawykly
 
-Statyczny prototyp aplikacji do formowania nawyków, zbudowany w Vue 3. Aplikacja nie ma backendu: nawyki, konto i znajomi są zapisywani w `localStorage` przeglądarki.
+Statyczny prototyp aplikacji do formowania nawyków, zbudowany w Vue 3. Aplikacja nie ma backendu: nawyki, konto i znajomi są zapisywane w `localStorage` przeglądarki.
 
 ## Funkcje
 
@@ -19,8 +19,6 @@ Statyczny prototyp aplikacji do formowania nawyków, zbudowany w Vue 3. Aplikacj
 - HTML, CSS i JavaScript.
 - Three.js, GLTFLoader i OrbitControls lokalnie w `assets/vendor/`.
 - Model 3D `assets/bonsai.glb`.
-
-
 
 ## Jak działa aplikacja
 
@@ -49,7 +47,6 @@ Model 3D:
 - obsługuje obrót, zoom, reset i klawiaturę,
 - ma fallback przy braku WebGL lub błędzie ładowania,
 - przy pierwszym uruchomieniu może ładować się dłużej, ponieważ ma około 36 MB.
-
 
 ## Struktura
 

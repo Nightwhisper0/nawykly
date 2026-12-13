@@ -78,10 +78,12 @@ const CONFETTI_DURATION_MS = 4000;
 /* Kontekst audio tworzymy po pierwszej interakcji użytkownika (polityka autoplay przeglądarek). */
 let audioCtx = null;
 let audioUnlockHandler = null;
+let lastModalTrigger = null;
 
 /* Kolejność dni w interfejsie: poniedziałek → niedziela (indeksy JS: 0 = niedziela) */
 const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
 const DAY_SHORT = ['Nd', 'Pn', 'Wt', 'Śr', 'Czw', 'Pt', 'Sob'];
+const DAY_FULL = ['Niedziela', 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota'];
 
 /* ---------- pomocnicze ---------- */
 
@@ -174,9 +176,11 @@ createApp({
       challengeNotice: '',
       DAY_ORDER,
       DAY_SHORT,
+      DAY_FULL,
       colors: COLORS,
       reminderTimer: null,
       clockTimer: null,
+      visibilityHandler: null,
     };
   },
 
@@ -207,7 +211,9 @@ createApp({
 
     todayProgress() {
       const n = this.todayHabits.length;
-      return n === 0 ? 0 : Math.round((this.completedTodayCount / n) * 100);
+      if (!n) return 0;
+      const completed = this.completedTodayCount;
+      return completed === n ? 100 : Math.floor((completed / n) * 100);
     },
 
     isTodayComplete() {
@@ -365,12 +371,22 @@ createApp({
     this.checkReminders();
     this.reminderTimer = setInterval(this.checkReminders, 20000);
     this.clockTimer = setInterval(() => { this.now = new Date(); }, 30000);
+    window.addEventListener('keydown', this.handleModalKeydown);
+    this.visibilityHandler = () => {
+      if (!document.hidden) this.checkReminders(true);
+    };
+    document.addEventListener('visibilitychange', this.visibilityHandler);
   },
 
   beforeUnmount() {
     clearInterval(this.reminderTimer);
     clearInterval(this.clockTimer);
     clearTimeout(this.confettiTimer);
+    window.removeEventListener('keydown', this.handleModalKeydown);
+    if (this.visibilityHandler) {
+      document.removeEventListener('visibilitychange', this.visibilityHandler);
+      this.visibilityHandler = null;
+    }
     if (audioUnlockHandler) {
       window.removeEventListener('pointerdown', audioUnlockHandler);
       window.removeEventListener('keydown', audioUnlockHandler);
@@ -382,13 +398,16 @@ createApp({
     /* ---------- nawyki: CRUD ---------- */
 
     openNewHabit() {
+      this.captureModalTrigger();
       this.editingId = null;
       this.form = emptyForm();
       this.formError = '';
       this.showModal = true;
+      this.focusFirstModal();
     },
 
     openEdit(habit) {
+      this.captureModalTrigger();
       this.editingId = habit.id;
       this.form = {
         name: habit.name,
@@ -398,12 +417,70 @@ createApp({
       };
       this.formError = '';
       this.showModal = true;
+      this.focusFirstModal();
     },
 
     closeModal() {
       this.showModal = false;
       this.editingId = null;
       this.formError = '';
+      this.restoreModalFocus();
+    },
+
+    captureModalTrigger() {
+      lastModalTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    },
+
+    focusFirstModal() {
+      this.$nextTick(() => {
+        const modal = document.querySelector('.modal-overlay .modal');
+        if (!modal) return;
+        const target = modal.querySelector('input:not([disabled]), textarea:not([disabled]), select:not([disabled])')
+          || modal.querySelector('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])');
+        if (target) target.focus();
+      });
+    },
+
+    restoreModalFocus() {
+      const trigger = lastModalTrigger;
+      lastModalTrigger = null;
+      this.$nextTick(() => {
+        if (trigger && document.contains(trigger)) trigger.focus();
+      });
+    },
+
+    handleModalKeydown(event) {
+      if (!this.showModal && !this.showAuthModal) return;
+
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        if (this.showModal) this.closeModal();
+        else this.closeAuth();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const modal = document.querySelector('.modal-overlay .modal');
+      if (!modal) return;
+
+      const focusable = [...modal.querySelectorAll(
+        'input:not([disabled]), textarea:not([disabled]), select:not([disabled]), button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+      )].filter((element) => element.offsetParent !== null);
+
+      if (!focusable.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey && (active === first || !modal.contains(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !modal.contains(active))) {
+        event.preventDefault();
+        first.focus();
+      }
     },
 
     toggleDay(d) {
@@ -460,6 +537,7 @@ createApp({
     /* ---------- konto ---------- */
 
     openAuth() {
+      this.captureModalTrigger();
       this.authMode = 'login';
       this.authError = '';
       this.authForm = emptyAuthForm();
@@ -468,12 +546,14 @@ createApp({
         this.authForm.email = this.user.email || '';
       }
       this.showAuthModal = true;
+      this.focusFirstModal();
     },
 
     closeAuth() {
       this.showAuthModal = false;
       this.authError = '';
       this.authForm = emptyAuthForm();
+      this.restoreModalFocus();
     },
 
     login() {
@@ -496,16 +576,14 @@ createApp({
 
       this.user = { name, email, provider: 'local' };
       persistUser(this.user);
-      this.showAuthModal = false;
-      this.authError = '';
-      this.authForm = emptyAuthForm();
+      this.closeAuth();
       this.friendNotice = `Cześć, ${name}. Twój krąg jest gotowy.`;
     },
 
     logout() {
       this.user = null;
       clearPersistedUser();
-      this.showAuthModal = false;
+      this.closeAuth();
       this.friendNotice = 'Wylogowano. Twoje nawyki zostały na tym urządzeniu.';
     },
 
@@ -701,13 +779,14 @@ createApp({
 
     /* ---------- przypomnienia ---------- */
 
-    checkReminders() {
+    checkReminders(catchUp = false) {
       const now = new Date();
       if (dateKey(now) !== this.todayKey) this.now = now;
 
       const k = dateKey(now);
       const dow = now.getDay();
       const nowMinutes = now.getHours() * 60 + now.getMinutes();
+      const graceMinutes = catchUp ? 10 : 2;
 
       this.habits.forEach((h) => {
         if (!h.reminderTime || h.archived) return;
@@ -716,7 +795,7 @@ createApp({
 
         const [hours, minutes] = h.reminderTime.split(':').map(Number);
         const due = hours * 60 + minutes;
-        if (!Number.isFinite(due) || nowMinutes < due || nowMinutes - due > 2) return;
+        if (!Number.isFinite(due) || nowMinutes < due || nowMinutes - due > graceMinutes) return;
 
         const key = `${h.id}_${k}`;
         if (this.reminded[key]) return;

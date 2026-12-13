@@ -92,6 +92,7 @@ if (stage) {
       loadWatchdog = null;
     }
     stage.dataset.error = '1';
+    stage.setAttribute('aria-busy', 'false');
     stage.classList.add('is-error');
     if (loading) loading.hidden = true;
     if (fallback) {
@@ -109,6 +110,7 @@ if (stage) {
       loadWatchdog = null;
     }
     stage.dataset.ready = '1';
+    stage.setAttribute('aria-busy', 'false');
     delete stage.dataset.error;
     stage.classList.remove('is-error');
     stage.classList.add('is-ready');
@@ -207,6 +209,8 @@ if (stage) {
         const percent = Math.min(100, Math.round((event.loaded / event.total) * 100));
         progressLabel.textContent = `Układamy bonsai… ${percent}%`;
         progressBar.style.width = `${percent}%`;
+        const track = progressBar.closest('.bonsai-progress-track');
+        if (track) track.setAttribute('aria-valuenow', String(percent));
       } else {
         progressLabel.textContent = 'Układamy bonsai…';
       }

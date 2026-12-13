@@ -1,6 +1,6 @@
 # Nawykly
 
-Statyczny prototyp aplikacji do formowania nawyków, zbudowany w Vue 3. Aplikacja nie ma backendu: nawyki, konto i znajomi są zapisywani w `localStorage` przeglądarki.
+Statyczny prototyp aplikacji do formowania nawyków, zbudowany w Vue 3 i serwowany przez Nginx w kontenerze Docker. Aplikacja nie ma backendu: nawyki, konto i znajomi są zapisywani w `localStorage` przeglądarki.
 
 ## Funkcje
 
@@ -20,34 +20,58 @@ Statyczny prototyp aplikacji do formowania nawyków, zbudowany w Vue 3. Aplikacj
 - Three.js, GLTFLoader i OrbitControls lokalnie w `assets/vendor/`.
 - Model 3D `assets/bonsai.glb`.
 
-## Uruchomienie
 
-Aplikację uruchom przez serwer HTTP:
 
-```bash
-python -m http.server 8080
+## Jak działa aplikacja
+
+Widoki:
+
+- `index.html` lub `index.html?view=today` - Dzisiaj,
+- `index.html?view=habits` - Nawyki,
+- `index.html?view=progress` - Postępy,
+- `index.html?view=friends` - Znajomi,
+- `?view=history` jest aliasem widoku Postępy.
+
+Dane w `localStorage`:
+
+- `nawykly.habits.v2` - nawyki,
+- `nawykly.notifications.v1` - preferencja powiadomień,
+- `nawykly.user.v1` - lokalny profil,
+- `nawykly.friends.v1` - znajomi.
+
+Dane są przypisane do originu. Zmiana portu lub domeny oznacza osobny `localStorage` i pusty stan aplikacji.
+
+Przypomnienia są sprawdzane co 20 sekund. Działają przy otwartej karcie, także w tle. Po zamknięciu przeglądarki potrzebny byłby Service Worker i backend.
+
+Model 3D:
+
+- ładowany jest z `assets/bonsai.glb`,
+- obsługuje obrót, zoom, reset i klawiaturę,
+- ma fallback przy braku WebGL lub błędzie ładowania,
+- przy pierwszym uruchomieniu może ładować się dłużej, ponieważ ma około 36 MB.
+
+
+## Struktura
+
+```text
+.
+├── index.html          # szablon Vue i widoki
+├── styles.css          # style aplikacji
+├── app.js              # logika Vue, localStorage, przypomnienia
+├── bonsai.js           # scena Three.js
+├── assets/
+│   ├── bonsai.glb
+│   ├── brand-flower.svg
+│   └── vendor/         # lokalny Three.js
+└── README.md
 ```
-
-lub:
-
-```bash
-npx serve .
-```
-
-Następnie otwórz `http://localhost:8080`. Nie otwieraj `index.html` przez `file://`, ponieważ model 3D nie zostanie wczytany.
-
-## Dane i zachowanie
-
-- Dane są zapisywane w `localStorage` i przypisane do originu. Zmiana portu lub domeny oznacza osobny stan aplikacji.
-- Przypomnienia działają przy otwartej karcie, także w tle.
-- Model 3D wymaga WebGL i serwera HTTP. Ma około 36 MB, więc pierwsze ładowanie może być dłuższe.
-- Przy braku WebGL lub błędzie ładowania modelu aplikacja pokazuje fallback i nadal działa.
 
 ## Ograniczenia
 
 - Brak backendu, prawdziwego logowania i synchronizacji danych.
-- Dane nie są backupowane poza przeglądarką.
-- Powiadomienia wymagają otwartej karty.
+- Dane są przechowywane tylko w przeglądarce i nie są backupowane.
+- Powiadomienia działają tylko przy otwartej karcie.
+- Model 3D wymaga WebGL i serwera HTTP.
 - Vue i fonty są pobierane z CDN; Three.js jest lokalny.
 - Brak automatycznych testów i builda.
 - Brak ścisłego CSP z powodu kompilatora szablonów Vue w wersji globalnej.

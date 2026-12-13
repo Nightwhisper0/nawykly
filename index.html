@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
     content="Nawykly pomaga wracać do małych, codziennych kroków. Pielęgnuj rytm, obserwuj wzrost i rośnij we własnym tempie.">
-  <title>Nawykly — małe kroki, mocne korzenie</title>
+  <title>Nawykly - małe kroki, mocne korzenie</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..900;1,400..900&display=swap"
@@ -28,7 +28,7 @@
     <!-- ============ HEADER ============ -->
     <header class="site-header">
       <div class="header-inner">
-        <button class="brand" type="button" @click="currentView = 'today'" aria-label="Nawykly — strona główna">
+        <button class="brand" type="button" @click="currentView = 'today'" aria-label="Nawykly - strona główna">
           <span class="brand-mark-wrap">
             <img class="brand-mark" src="assets/brand-flower.svg?v=20261103-brand3" alt="" aria-hidden="true" width="44" height="44">
           </span>
@@ -78,7 +78,7 @@
         </div>
         <div class="notify-banner-copy">
           <strong>Nie musisz pamiętać o wszystkim</strong>
-          <span>Włącz przypomnienia, a damy Ci znać o wybranej porze. Jedna zgoda — resztą zajmiemy się my.</span>
+          <span>Włącz przypomnienia, a damy Ci znać o wybranej porze. Jedna zgoda - resztą zajmiemy się my.</span>
         </div>
         <button class="btn btn-primary" type="button" @click="toggleNotifications">Włącz przypomnienia</button>
       </div>
@@ -86,7 +86,7 @@
       <!-- ============ WIDOK: DZISIAJ ============ -->
       <section v-show="currentView === 'today'" class="view fade-in">
         <div class="view-head">
-          <span class="tag">01 — Dzisiaj</span>
+          <span class="tag">01 - Dzisiaj</span>
           <span class="view-date">{{ shortDate }}</span>
         </div>
 
@@ -174,7 +174,7 @@
         </div>
 
         <div v-else class="empty-state">
-          <div class="empty-mark" aria-hidden="true">—</div>
+          <div class="empty-mark" aria-hidden="true">-</div>
           <p>Dziś nie masz zaplanowanych nawyków. To dobry moment, żeby dodać coś małego.</p>
           <button class="btn btn-dark" type="button" @click="currentView = 'habits'; openNewHabit()">Zaplanuj
             nawyk</button>
@@ -198,7 +198,7 @@
       <!-- ============ WIDOK: NAWYKI ============ -->
       <section v-if="currentView === 'habits'" class="view fade-in">
         <div class="view-head">
-          <span class="tag">02 — Nawyki</span>
+          <span class="tag">02 - Nawyki</span>
           <button class="btn btn-primary" type="button" @click="openNewHabit()">Dodaj nawyk</button>
         </div>
 
@@ -246,7 +246,7 @@
         </div>
 
         <div v-else class="empty-state">
-          <div class="empty-mark" aria-hidden="true">—</div>
+          <div class="empty-mark" aria-hidden="true">-</div>
           <p>Zacznij od jednej rzeczy. Reszta przyjdzie z czasem.</p>
           <button class="btn btn-dark" type="button" @click="openNewHabit()">Dodaj pierwszy nawyk</button>
         </div>
@@ -255,13 +255,13 @@
       <!-- ============ WIDOK: POSTĘPY ============ -->
       <section v-if="currentView === 'progress'" class="view fade-in">
         <div class="view-head">
-          <span class="tag">03 — Postępy</span>
+          <span class="tag">03 - Postępy</span>
           <span class="view-date">Ostatnie 10 tygodni</span>
         </div>
 
         <div class="title-block">
           <h1 class="page-title">Twoje postępy<span class="dot">.</span></h1>
-          <p class="page-lede">Zobacz, jak wygląda Twoja regularność. Bez oceniania — tylko informacja, co działa i co
+          <p class="page-lede">Zobacz, jak wygląda Twoja regularność. Bez oceniania - tylko informacja, co działa i co
             warto wzmocnić.</p>
         </div>
 
@@ -332,13 +332,13 @@
       <!-- ============ WIDOK: ZNAJOMI ============ -->
       <section v-if="currentView === 'friends'" class="view fade-in">
         <div class="view-head">
-          <span class="tag">04 — Znajomi</span>
+          <span class="tag">04 - Znajomi</span>
           <span class="view-date">{{ friends.length }} osób w kręgu</span>
         </div>
 
         <div class="title-block">
           <h1 class="page-title">Ludzie, którzy idą z Tobą<span class="dot">.</span></h1>
-          <p class="page-lede">Porównujcie regularność, a nie perfekcję. Czasem wystarczy, że ktoś pyta: „jak dziś?” — i
+          <p class="page-lede">Porównujcie regularność, a nie perfekcję. Czasem wystarczy, że ktoś pyta: „jak dziś?” - i
             od razu łatwiej wrócić do planu.</p>
         </div>
 
@@ -429,7 +429,7 @@
               </div>
               <button class="btn btn-primary" type="button" @click="addFriend">Dodaj do kręgu</button>
             </div>
-            <p class="form-hint">Na razie lista zostaje na tym urządzeniu — bez wysyłania zaproszeń.</p>
+            <p class="form-hint">Na razie lista zostaje na tym urządzeniu - bez wysyłania zaproszeń.</p>
             <p v-if="friendNotice" class="form-notice" role="status">{{ friendNotice }}</p>
           </div>
 
@@ -438,7 +438,7 @@
             <h3>Rywalizujcie lekko.</h3>
             <p>Porównujcie regularność, nie perfekcję. Jednego dnia możesz być wyżej, innego niżej. Liczy się to, że
               wracacie.</p>
-            <p class="friends-tip-note">Dobra rozmowa zaczyna się od „jak dziś?” — nie od „dlaczego nie więcej?”.</p>
+            <p class="friends-tip-note">Dobra rozmowa zaczyna się od „jak dziś?” - nie od „dlaczego nie więcej?”.</p>
           </div>
         </div>
       </section>

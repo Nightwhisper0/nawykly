@@ -1,5 +1,5 @@
 /* ============================================================
-   Nawykly — prototyp przypominania o nawykach (Vue 3, global build)
+   Nawykly - prototyp przypominania o nawykach (Vue 3, global build)
    ============================================================ */
 
 const { createApp } = Vue;
@@ -114,7 +114,7 @@ function seedHabits() {
     const completions = {};
     let filled = 0;
     const d = new Date(now);
-    d.setDate(d.getDate() - 1); // zaczynamy od wczoraj — dziś zostaje do zrobienia
+    d.setDate(d.getDate() - 1); // zaczynamy od wczoraj - dziś zostaje do zrobienia
     let guard = 0;
     while (filled < def.seedStreak && guard < 400) {
       if (def.days.includes(d.getDay())) {
@@ -334,7 +334,7 @@ createApp({
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(val));
         } catch (e) {
-          /* Zapisywanie może być zablokowane — aplikacja działa dalej w pamięci. */
+          /* Zapisywanie może być zablokowane - aplikacja działa dalej w pamięci. */
         }
       },
     },
@@ -415,7 +415,7 @@ createApp({
     saveHabit() {
       const name = this.form.name.trim();
       if (!name) {
-        this.formError = 'Wpisz nazwę nawyku — coś, co chcesz robić regularnie.';
+        this.formError = 'Wpisz nazwę nawyku - coś, co chcesz robić regularnie.';
         return;
       }
       this.formError = '';
@@ -486,7 +486,7 @@ createApp({
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        this.authError = 'Sprawdź adres e-mail — wygląda na niepełny.';
+        this.authError = 'Sprawdź adres e-mail - wygląda na niepełny.';
         return;
       }
       if (password.length < 4) {
@@ -546,7 +546,7 @@ createApp({
     challengeFriend(friend) {
       const target = this.friends.find((item) => item.id === friend.id);
       if (target) target.challenged = true;
-      this.challengeNotice = `Wyzwanie gotowe. ${friend.name} jest w grze — teraz Twój krok.`;
+      this.challengeNotice = `Wyzwanie gotowe. ${friend.name} jest w grze - teraz Twój krok.`;
     },
 
     /* ---------- drobne pomocnicze ---------- */
@@ -688,11 +688,11 @@ createApp({
       const count = d.count;
       const last = count % 10;
       const lastTwo = count % 100;
-      if (count === 1) return `${d.label} — 1 nawyk`;
+      if (count === 1) return `${d.label} - 1 nawyk`;
       if (last >= 2 && last <= 4 && !(lastTwo >= 12 && lastTwo <= 14)) {
-        return `${d.label} — ${count} nawyki`;
+        return `${d.label} - ${count} nawyki`;
       }
-      return `${d.label} — ${count} nawyków`;
+      return `${d.label} - ${count} nawyków`;
     },
 
     barHeight(w) {

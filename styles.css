@@ -1,7 +1,6 @@
 /* ============================================================
-   Nawykly — kierunek wizualny z moodboard.svg.png
-   Krem, głęboki kobalt, elektryczny błękit, pomarańcz,
-   kwasowa zieleń, lawenda i ciepłe neutralne.
+   Nawykly - kierunek wizualny z nawyklybrand
+   Terakota, glina, umber, piasek, krem i ciepła czerń.
    Typografia: Archivo (tytuły) + Hubot Sans (tekst)
    ============================================================ */
 
@@ -1001,7 +1000,7 @@ input {
   font-weight: 600;
 }
 
-/* done state — ciemna oliwka i terakota */
+/* done state - ciemna oliwka i terakota */
 
 .habit-card.done {
   background: var(--blue-deep);

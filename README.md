@@ -1,6 +1,6 @@
 # Nawykly
 
-Statyczny prototyp aplikacji do formowania nawyków, zbudowany w Vue 3 i serwowany przez Nginx w kontenerze Docker. Aplikacja nie ma backendu: nawyki, konto i znajomi są zapisywani w `localStorage` przeglądarki.
+Statyczny prototyp aplikacji do formowania nawyków, zbudowany w Vue 3. Aplikacja nie ma backendu: nawyki, konto i znajomi są zapisywani w `localStorage` przeglądarki.
 
 ## Funkcje
 

@@ -1,3 +1,17 @@
 # Lokalne skille agentów - nie trafiają do repozytorium.
 .agents.skills/
 .agents/
+
+# Zależności i build backendu
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Sekrety i konfiguracja lokalna
+.env
+.env.*
+!.env.example
+
+# Logi
+npm-debug.log*

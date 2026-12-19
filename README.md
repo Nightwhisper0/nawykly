@@ -1,76 +1,157 @@
 # Nawykly
 
-Statyczny prototyp aplikacji do formowania nawyków, zbudowany w Vue 3. Aplikacja nie ma backendu: nawyki, konto i znajomi są zapisywane w `localStorage` przeglądarki.
-
-## Funkcje
-
-- **Dzisiaj**: plan dnia, oznaczanie nawyków, serie i postęp.
-- **Nawyki**: dodawanie, edycja i usuwanie nawyków, kolor, godzina i dni tygodnia.
-- **Postępy**: statystyki, wykres 7 dni i mapa regularności z 10 tygodni.
-- **Znajomi**: lokalna lista znajomych, porównanie postępów i proste wyzwania.
-- **Konto**: lokalny profil bez prawdziwego uwierzytelniania.
-- **Przypomnienia**: toast, powiadomienie systemowe i dźwięk Web Audio.
-- **Bonsai 3D**: interaktywny model na stronie głównej.
-- **Konfetti**: animacja po wykonaniu wszystkich nawyków dnia.
-
-## Stack
-
-- Vue 3 w wersji globalnej z CDN, bez etapu builda.
-- HTML, CSS i JavaScript.
-- Three.js, GLTFLoader i OrbitControls lokalnie w `assets/vendor/`.
-- Model 3D `assets/bonsai.glb`.
-
-## Jak działa aplikacja
-
-Widoki:
-
-- `index.html` lub `index.html?view=today` - Dzisiaj,
-- `index.html?view=habits` - Nawyki,
-- `index.html?view=progress` - Postępy,
-- `index.html?view=friends` - Znajomi,
-- `?view=history` jest aliasem widoku Postępy.
-
-Dane w `localStorage`:
-
-- `nawykly.habits.v2` - nawyki,
-- `nawykly.notifications.v1` - preferencja powiadomień,
-- `nawykly.user.v1` - lokalny profil,
-- `nawykly.friends.v1` - znajomi.
-
-Dane są przypisane do originu. Zmiana portu lub domeny oznacza osobny `localStorage` i pusty stan aplikacji.
-
-Przypomnienia są sprawdzane co 20 sekund. Działają przy otwartej karcie, także w tle. Po zamknięciu przeglądarki potrzebny byłby Service Worker i backend.
-
-Model 3D:
-
-- ładowany jest z `assets/bonsai.glb`,
-- obsługuje obrót, zoom, reset i klawiaturę,
-- ma fallback przy braku WebGL lub błędzie ładowania,
-- przy pierwszym uruchomieniu może ładować się dłużej, ponieważ ma około 36 MB.
+Projekt do formowania nawyków. Frontend jest statyczną aplikacją Vue 3, a backend to NestJS z bazą PostgreSQL na Neon i kontraktem API w Swaggerze.
 
 ## Struktura
 
 ```text
 .
-├── index.html          # szablon Vue i widoki
-├── styles.css          # style aplikacji
-├── app.js              # logika Vue, localStorage, przypomnienia
-├── bonsai.js           # scena Three.js
-├── assets/
-│   ├── bonsai.glb
-│   ├── brand-flower.svg
-│   └── vendor/         # lokalny Three.js
+├── frontend/                 # Vue 3, Asset 3D i style
+│   ├── index.html
+│   ├── styles.css
+│   ├── app.js
+│   ├── bonsai.js
+│   ├── assets/
+│   ├── Dockerfile
+│   └── nginx.conf
+├── backend/                  # NestJS + Prisma
+│   ├── src/
+│   ├── prisma/
+│   ├── test/
+│   ├── Dockerfile
+│   └── package.json
+├── .github/workflows/        # Pages i CI backendu
+├── .env.example
+├── render.yaml
 └── README.md
 ```
 
-## Ograniczenia
+Katalog `nawyklybrand/` zawiera źródła projektowe i nie jest publikowany na GitHub Pages ani kopiowany do obrazu frontu.
 
-- Brak backendu, prawdziwego logowania i synchronizacji danych.
-- Dane są przechowywane tylko w przeglądarce i nie są backupowane.
-- Powiadomienia działają tylko przy otwartej karcie.
-- Model 3D wymaga WebGL i serwera HTTP.
-- Vue i fonty są pobierane z CDN; Three.js jest lokalny.
-- Brak automatycznych testów i builda.
-- Brak ścisłego CSP z powodu kompilatora szablonów Vue w wersji globalnej.
+## Wymagania
 
-Projekt edukacyjny. Przed publikacją dodaj licencję i politykę prywatności.
+- Node.js 24 i npm 11
+- Python 3 lub dowolny serwer HTTP do uruchomienia frontu
+- Docker, opcjonalnie do uruchomienia frontu i backendu
+- Konto Neon z bazą PostgreSQL
+- Konto Render do wdrożenia backendu
+
+## Frontend lokalnie
+
+```bash
+cd frontend
+python -m http.server 8080
+```
+
+Otwórz `http://localhost:8080`.
+
+Frontend można też uruchomić w Dockerze:
+
+```bash
+docker build -t nawykly-frontend ./frontend
+docker run --rm -p 8080:8080 nawykly-frontend
+```
+
+Nie otwieraj `index.html` przez `file://`, ponieważ model 3D wymaga serwera HTTP.
+
+## Backend lokalnie
+
+```bash
+cd backend
+npm ci
+cp ../.env.example .env
+```
+
+Uzupełnij `backend/.env`, szczególnie `DATABASE_URL`. Następnie wygeneruj klienta Prisma i uruchom serwer:
+
+```bash
+npx prisma generate
+npm run start:dev
+```
+
+Adresy:
+
+- API: `http://localhost:3000`
+- Health check: `http://localhost:3000/health`
+- Swagger: `http://localhost:3000/docs`
+
+Po ustawieniu prawidłowego `DATABASE_URL` zastosuj migrację na Neon:
+
+```bash
+npm run prisma:migrate
+```
+
+Na etapie M0 endpointy zwracają przykładowe dane w docelowym formacie. Integracja z bazą, prawdziwe logowanie i płatności są zaplanowane w M2.
+
+## Zmienne środowiskowe
+
+Wszystkie wymagane nazwy są w `.env.example`:
+
+| Zmienna | Opis |
+|---|---|
+| `NODE_ENV` | `development`, `test` lub `production` |
+| `PORT` | Port backendu, domyślnie `3000` |
+| `FRONTEND_ORIGIN` | Adres frontu dla CORS, np. `http://localhost:8080` |
+| `DATABASE_URL` | Adres bazy Neon PostgreSQL |
+| `JWT_SECRET` | Sekret do podpisywania tokenów JWT |
+| `JWT_EXPIRES_IN` | Czas życia tokenu, np. `7d` |
+| `STRIPE_SECRET_KEY` | Klucz Stripe w trybie testowym |
+| `STRIPE_WEBHOOK_SECRET` | Sekret webhooka Stripe |
+| `STRIPE_PRICE_PRO_MONTHLY` | Identyfikator ceny miesięcznej |
+| `STRIPE_PRICE_PRO_YEARLY` | Identyfikator ceny rocznej |
+
+Plik `.env` jest ignorowany przez Git. Nie dodawaj do repozytorium prawdziwych sekretów.
+
+## API i Swagger
+
+Kontrakt obejmuje:
+
+- `auth`: rejestracja, logowanie i profil,
+- `habits`: nawyki i odhaczenia,
+- `friends`: znajomi, zaproszenia i ranking,
+- `admin`: użytkownicy i ustawienia,
+- `billing`: subskrypcja, checkout i webhook Stripe,
+- `health`: `GET /health`.
+
+Dokumentacja jest dostępna pod `/docs`, a JSON pod `/docs-json`. Po wdrożeniu backendu na Render link do Swaggera będzie miał postać `<adres-usługi>/docs`.
+
+## Testy i CI
+
+```bash
+cd backend
+npm test
+npm run test:e2e
+npm run build
+```
+
+Workflow `.github/workflows/ci.yml` uruchamia się dla pull requestów i pushy na `main`, gdy zmienia się backend. Uruchamia instalację, generowanie Prisma, walidację schematu, build, testy jednostkowe i testy e2e. Czerwony wynik blokuje merge, jeśli w repozytorium włączono wymagane statusy.
+
+## Docker i Render
+
+Backend w Dockerze:
+
+```bash
+docker build -t nawykly-api ./backend
+docker run --rm -p 3000:3000 --env-file backend/.env nawykly-api
+```
+
+Konfiguracja Render jest w `render.yaml`. Przed wdrożeniem ustaw w panelu Render:
+
+- `DATABASE_URL` jako sekret,
+- `JWT_SECRET` jako sekret,
+- `FRONTEND_ORIGIN` na adres strony,
+- ewentualny deploy hook lub automatyczny deploy z `main`.
+
+Nie umieszczaj tych wartości w repozytorium.
+
+## GitHub Pages
+
+Frontend jest publikowany przez `.github/workflows/pages.yml` tylko z katalogu `frontend/`. Workflow uruchamia się po zmianach w plikach frontu i nie kopiuje `nawyklybrand/` ani plików backendu.
+
+## Ograniczenia M0
+
+- Backend zwraca dane przykładowe, bez zapisu do bazy.
+- Logowanie, role, Stripe i integracja frontu z API są tematami M2.
+- Migracja `20261219000000_init` jest przygotowana, ale wymaga zastosowania na Neon.
+- Frontend nadal korzysta z `localStorage`.
+- Wdrożenie Render wymaga uzupełnienia sekretów po stronie właściciela repozytorium.

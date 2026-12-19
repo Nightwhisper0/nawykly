@@ -5,11 +5,11 @@ on:
     branches:
       - main
     paths:
-      - index.html
-      - styles.css
-      - app.js
-      - bonsai.js
-      - assets/**
+      - frontend/index.html
+      - frontend/styles.css
+      - frontend/app.js
+      - frontend/bonsai.js
+      - frontend/assets/**
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -36,16 +36,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -f index.html
-          test -f styles.css
-          test -f app.js
-          test -f bonsai.js
-          test -d assets/vendor
+          test -f frontend/index.html
+          test -f frontend/styles.css
+          test -f frontend/app.js
+          test -f frontend/bonsai.js
+          test -d frontend/assets/vendor
 
           rm -rf _site
           mkdir -p _site
-          cp index.html styles.css app.js bonsai.js _site/
-          cp -R assets _site/assets
+          cp frontend/index.html frontend/styles.css frontend/app.js frontend/bonsai.js _site/
+          cp -R frontend/assets _site/assets
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5.0.0

@@ -124,7 +124,7 @@ npm run test:e2e
 npm run build
 ```
 
-Workflow `.github/workflows/ci.yml` uruchamia się dla każdego pull requesta oraz dla pushy na `main`, gdy zmienia się backend. Uruchamia instalację, generowanie Prisma, walidację schematu, build, testy jednostkowe i testy e2e. Czerwony wynik blokuje merge, jeśli w repozytorium włączono wymagane statusy.
+Workflow `.github/workflows/ci.yml` uruchamia się dla każdego pull requesta oraz dla pushy na `main`, gdy zmienia się backend. Uruchamia instalację, generowanie Prisma, walidację schematu, build, testy jednostkowe i testy e2e. Czerwony wynik blokuje merge do `main`.
 
 ## Docker i Render
 

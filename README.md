@@ -84,6 +84,17 @@ Adresy:
 
 Migracja `20261219000000_init` została zastosowana na gałęzi `production` w Neon. Na etapie M0 endpointy zwracają przykładowe dane w docelowym formacie. Integracja z bazą, prawdziwe logowanie i płatności są zaplanowane w M2.
 
+## Produkcja
+
+- Frontend: `https://nightwhisper0.github.io/nawykly/`
+- API: `https://nawykly-api-opes.onrender.com`
+- Health check: `https://nawykly-api-opes.onrender.com/health`
+- Swagger: `https://nawykly-api-opes.onrender.com/docs`
+- Blueprint Render: `exs-dcjs34s0916s73bslm40`
+- Usługa Render: `srv-dcjs3hrncjis73b0nleg`
+
+Backend działa na planie free. Render może usypiać usługę po okresie bez ruchu, więc pierwsze żądanie może potrwać dłużej.
+
 ## Zmienne środowiskowe
 
 Wszystkie wymagane nazwy są w `.env.example`:
@@ -114,7 +125,7 @@ Kontrakt obejmuje:
 - `billing`: subskrypcja, checkout i webhook Stripe,
 - `health`: `GET /health`.
 
-Dokumentacja jest dostępna pod `/docs`, a JSON pod `/docs-json`. Po wdrożeniu backendu na Render link do Swaggera będzie miał postać `<adres-usługi>/docs`.
+Dokumentacja jest dostępna pod `/docs`, a JSON pod `/docs-json`. Wersja produkcyjna Swaggera jest pod `https://nawykly-api-opes.onrender.com/docs`.
 
 ## Testy i CI
 

@@ -12,7 +12,7 @@ import { BillingController } from './billing/billing.controller.js';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
-      envFilePath: ['.env', '../.env'],
+      envFilePath: ['.env', '../.env.local', '../.env'],
     }),
     PrismaModule,
   ],

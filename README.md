@@ -22,6 +22,8 @@ Projekt do formowania nawyków. Frontend jest statyczną aplikacją Vue 3, a bac
 │   └── package.json
 ├── .github/workflows/        # Pages i CI backendu
 ├── .env.example
+├── neon.ts                   # konfiguracja Neon
+├── package.json              # zależności @neon/config i @neon/env
 ├── render.yaml
 └── README.md
 ```
@@ -56,18 +58,23 @@ Nie otwieraj `index.html` przez `file://`, ponieważ model 3D wymaga serwera HTT
 
 ## Backend lokalnie
 
+Projekt jest połączony z Neon:
+
+```text
+https://console.neon.tech/app/projects/wispy-wind-22240859/
+```
+
+`neon init` zapisał zmienne połączenia w `.env.local`. Backend czyta `.env.local` oraz `.env`. Do poleceń Prisma CLI potrzebny jest `backend/.env`:
+
 ```bash
 cd backend
 npm ci
-cp ../.env.example .env
-```
-
-Uzupełnij `backend/.env`, szczególnie `DATABASE_URL`. Następnie wygeneruj klienta Prisma i uruchom serwer:
-
-```bash
+cp ../.env.local .env
 npx prisma generate
 npm run start:dev
 ```
+
+Pliki `.env` i `.env.local` są ignorowane przez Git. Nie kopiuj ich do repozytorium.
 
 Adresy:
 
@@ -75,13 +82,7 @@ Adresy:
 - Health check: `http://localhost:3000/health`
 - Swagger: `http://localhost:3000/docs`
 
-Po ustawieniu prawidłowego `DATABASE_URL` zastosuj migrację na Neon:
-
-```bash
-npm run prisma:migrate
-```
-
-Na etapie M0 endpointy zwracają przykładowe dane w docelowym formacie. Integracja z bazą, prawdziwe logowanie i płatności są zaplanowane w M2.
+Migracja `20261219000000_init` została zastosowana na gałęzi `production` w Neon. Na etapie M0 endpointy zwracają przykładowe dane w docelowym formacie. Integracja z bazą, prawdziwe logowanie i płatności są zaplanowane w M2.
 
 ## Zmienne środowiskowe
 
@@ -152,6 +153,6 @@ Frontend jest publikowany przez `.github/workflows/pages.yml` tylko z katalogu `
 
 - Backend zwraca dane przykładowe, bez zapisu do bazy.
 - Logowanie, role, Stripe i integracja frontu z API są tematami M2.
-- Migracja `20261219000000_init` jest przygotowana, ale wymaga zastosowania na Neon.
+- Migracja `20261219000000_init` została zastosowana na gałęzi `production` w Neon.
 - Frontend nadal korzysta z `localStorage`.
 - Wdrożenie Render wymaga uzupełnienia sekretów po stronie właściciela repozytorium.

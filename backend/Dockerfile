@@ -5,13 +5,13 @@ RUN apk add --no-cache openssl
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --ignore-scripts
 
 COPY prisma ./prisma
-RUN npx prisma generate
-
+COPY prisma.config.ts ./prisma.config.ts
 COPY tsconfig.json tsconfig.build.json nest-cli.json ./
 COPY src ./src
+RUN DATABASE_URL=postgresql://build:build@localhost:5432/build npx prisma generate
 RUN npm run build
 
 FROM node:24-alpine AS runtime
@@ -25,8 +25,6 @@ WORKDIR /app
 
 COPY --from=build /app/package.json /app/package-lock.json ./
 RUN npm ci --omit=dev --legacy-peer-deps --ignore-scripts && npm cache clean --force
-COPY --from=build /app/node_modules/.prisma ./node_modules/.prisma
-COPY --from=build /app/node_modules/@prisma/client ./node_modules/@prisma/client
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/prisma ./prisma
 

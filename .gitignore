@@ -16,3 +16,7 @@ coverage/
 # Logi
 npm-debug.log*
 .neon
+
+# Wygenerowany klient Prisma
+backend/src/generated/
+src/generated/

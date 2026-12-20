@@ -1,6 +1,6 @@
 # Nawykly
 
-Projekt do formowania nawyków. Frontend jest statyczną aplikacją Vue 3, a backend to NestJS z bazą PostgreSQL na Neon i kontraktem API w Swaggerze.
+Projekt do formowania nawyków. Frontend jest statyczną aplikacją Vue 3, a backend to NestJS z Prisma 7 i bazą PostgreSQL na Neon i kontraktem API w Swaggerze.
 
 ## Struktura
 
